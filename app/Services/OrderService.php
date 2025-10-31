@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Events\OrderConfirmed;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
@@ -60,6 +61,12 @@ class OrderService
 
     public function updateStatus(Order $order, string $status): Order
     {
-        return $this->orders->updateStatus($order, $status);
+        $this->orders->updateStatus($order, $status);
+
+        if ($status === 'confirmed') {
+            event(new OrderConfirmed($order->fresh('items.product')));
+        }
+
+        return $order->fresh('items.product');
     }
 }

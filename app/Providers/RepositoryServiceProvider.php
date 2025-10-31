@@ -4,8 +4,8 @@ namespace App\Providers;
 
 use App\Repositories\Contracts\OrderRepositoryInterface;
 use App\Repositories\Contracts\ProductRepositoryInterface;
-use App\Repositories\OrderRepository;
-use App\Repositories\ProductRepository;
+use App\Repositories\Eloquent\OrderRepository;
+use App\Repositories\Eloquent\ProductRepository;
 use Illuminate\Support\ServiceProvider;
 
 class RepositoryServiceProvider extends ServiceProvider
